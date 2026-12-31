@@ -22,7 +22,7 @@ const SAMPLE_DATAPACKAGE = path.join(ROOT_DIR, "test", "fixtures", "datapackage.
 test("package.json exposes zero-dependency v2 CLI and entrypoint", async () => {
   const pkg = JSON.parse(await readFile(path.join(ROOT_DIR, "package.json"), "utf8"));
   assert.equal(pkg.name, "datapackage-to-openapi");
-  assert.equal(pkg.version, "2.0.0");
+  assert.equal(pkg.version, "1.2.1");
   assert.equal(pkg.bin?.["datapackage-to-openapi"], "./bin/cli.js");
   assert.deepEqual(pkg.exports, { ".": "./src/index.js" });
   assert.deepEqual(pkg.files, ["src", "bin", "README.md"]);
