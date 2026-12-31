@@ -16,7 +16,7 @@ import {
 const execFileAsync = promisifyExecFile();
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLI_PATH = path.join(ROOT_DIR, "bin", "cli.js");
-const SAMPLE_DATAPACKAGE = path.join(ROOT_DIR, "datapackage.json");
+const SAMPLE_DATAPACKAGE = path.join(ROOT_DIR, "test", "fixtures", "datapackage.json");
 
 function promisifyExecFile() {
   return (file, args, options) =>

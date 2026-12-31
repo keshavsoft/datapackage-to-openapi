@@ -1,58 +1,61 @@
 # datapackage-to-openapi
 
-Zero-dependency CLI and library that converts a Frictionless Data Package (`datapackage.json`) into a pure standard OpenAPI 3.0.3 file (`openapi3.json`) in `process.cwd()`.
-
-`v1` intentionally covers the single **`vouchers`** table to keep the contract small and clear.
+Zero-dependency CLI and library that converts a single named resource from `./datapackage.json` into a standard OpenAPI 3.0.3 `./openapi3.json` file.
 
 ## `npx` Usage
 
+No flags — pass a single resource `<name>`:
+
 ```bash
-# Reads ./datapackage.json and writes ./openapi3.json
+# Show usage
 npx datapackage-to-openapi
 
-# Reads a custom filename and writes ./openapi3.json
-npx datapackage-to-openapi my-package.json
+# Reads ./datapackage.json, finds resource "vouchers", writes ./openapi3.json
+npx datapackage-to-openapi vouchers
 
-# Overwrite an existing openapi3.json
-npx datapackage-to-openapi --force
-
-# Show help
-npx datapackage-to-openapi --help
+# Works for any resource name in resources[]
+npx datapackage-to-openapi voucherLines
 ```
 
-Existing `openapi3.json` files are **skipped** by default unless `--force` is passed.
+Checks performed in order:
+1. If `./openapi3.json` already exists, stops and asks you to delete it first.
+2. If `./datapackage.json` is missing or invalid JSON, prints a clear error.
+3. Uses `resources.find(item => item.name === name)` — if not found, lists the available resource names.
+4. Validates `schema.fields` and writes `./openapi3.json`.
 
 ## Programmatic API
 
-`package.json` exports `"."`, and `src/index.js` re-exports the highest version (`./v1/index.js`):
+`package.json` exports `"."`, and `src/index.js` re-exports the highest version (`./v2/index.js`):
 
 ```js
-import { convertSingleTable, generateOpenApi } from "datapackage-to-openapi";
+import { convertResource, generateOpenApi } from "datapackage-to-openapi";
 
 // Pure conversion in memory
-const openapi = convertSingleTable(datapackage);
+const openapi = convertResource(datapackage, "vouchers");
 
-// Read datapackage.json and write openapi3.json into cwd
+// Read ./datapackage.json and write ./openapi3.json in cwd
 const result = await generateOpenApi({
-  inputFile: "datapackage.json",
-  outputFile: "openapi3.json",
-  cwd: process.cwd(),
-  force: false
+  resourceName: "vouchers",
+  cwd: process.cwd()
 });
 console.log(result.created, result.skipped);
 ```
 
-## Package Layout
+## Layout
 
 ```text
 ├── bin/
-│   └── cli.js          # npx datapackage-to-openapi entrypoint
+│   └── cli.js          # npx datapackage-to-openapi <name>
 ├── src/
-│   ├── index.js        # Re-exports highest version (./v1/index.js)
-│   └── v1/
-│       └── index.js    # Public API (convertSingleTable, generateOpenApi, HELP_TEXT)
+│   ├── index.js        # Re-exports highest version (./v2/index.js)
+│   ├── v1/             # Previous version (kept untouched)
+│   └── v2/
+│       └── index.js    # Public API (convertResource, generateOpenApi, HELP_TEXT)
 └── test/
-    └── v1.test.js      # node:test checks for package, API, and CLI
+    ├── fixtures/
+    │   └── datapackage.json
+    ├── v1.test.js      # Previous version tests
+    └── v2.test.js      # v2 checks for package, validation, API, and CLI
 ```
 
 Only `src`, `bin`, and `README.md` are included in the published package (`package.json` `"files"`).
@@ -66,4 +69,3 @@ npm test
 ## License
 
 MIT — KeshavSoft
-# datapackage-to-openapi
