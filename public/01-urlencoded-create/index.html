@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 01 — Create Voucher (POST JSON)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../02-urlencoded-list/index.html">Next: 02 List →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 01 · POST /api/v1/vouchers → 201 JSON</span>
+      <h1>Create Voucher</h1>
+      <p class="story-note">Copied from <code>bookings/v10/01-urlencoded-create</code> and tweaked with a tiny <code>fetch()</code> handler to send JSON to <code>POST /api/v1/vouchers</code> (matching <code>openapi3.generated.json</code>).</p>
+    </header>
+
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">New Voucher</h2>
+      <form id="create-form" aria-labelledby="form-heading">
+        <div class="field">
+          <label for="voucherNumber">Voucher number <span aria-hidden="true">*</span></label>
+          <input type="text" id="voucherNumber" name="voucherNumber" minlength="1" required placeholder="VCH-002" aria-describedby="number-help">
+          <span id="number-help" class="help">Required. Human-readable voucher number.</span>
+        </div>
+
+        <div class="field">
+          <label for="voucherDate">Voucher date <span aria-hidden="true">*</span></label>
+          <input type="date" id="voucherDate" name="voucherDate" required aria-describedby="date-help">
+          <span id="date-help" class="help">Required. Format: YYYY-MM-DD.</span>
+        </div>
+
+        <div class="field">
+          <label for="reference">Reference (optional)</label>
+          <input type="text" id="reference" name="reference" placeholder="INV-202" aria-describedby="ref-help">
+          <span id="ref-help" class="help">Optional external reference (blank values are omitted).</span>
+        </div>
+
+        <button type="submit" class="btn-primary">Create voucher (POST JSON)</button>
+      </form>
+    </section>
+
+    <p id="status" class="callout" role="status" aria-live="polite">Fill in the fields and submit to create a voucher.</p>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

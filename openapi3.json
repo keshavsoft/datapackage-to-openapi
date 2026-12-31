@@ -1,0 +1,357 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ERP Vouchers API",
+    "version": "1.0.0",
+    "description": "Initial OpenAPI 3.0.3 contract with independent create and read endpoints backed by vouchers.json and voucherLines.json."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "vouchers",
+      "description": "Voucher header records (vouchers.json)."
+    },
+    {
+      "name": "voucherLines",
+      "description": "Voucher grid line items (voucherLines.json)."
+    }
+  ],
+  "paths": {
+    "/api/v1/vouchers/show": {
+      "get": {
+        "operationId": "showVouchers",
+        "tags": [
+          "vouchers"
+        ],
+        "summary": "Read voucher headers",
+        "description": "Reads voucher records directly from vouchers.json. Pass id to return a single record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "Optional voucher ID to return a single record.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Voucher record(s) returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Voucher"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/Voucher"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Voucher not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vouchers/create": {
+      "post": {
+        "operationId": "createVoucher",
+        "tags": [
+          "vouchers"
+        ],
+        "summary": "Create a voucher header",
+        "description": "Appends a new voucher record to vouchers.json.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoucherInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Voucher created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Voucher"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid voucher payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voucherLines/show": {
+      "get": {
+        "operationId": "showVoucherLines",
+        "tags": [
+          "voucherLines"
+        ],
+        "summary": "Read voucher lines",
+        "description": "Reads voucher line records directly from voucherLines.json. Pass id to return a single record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "Optional voucher line ID to return a single record.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Voucher line record(s) returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/VoucherLine"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/VoucherLine"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Voucher line not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/voucherLines/create": {
+      "post": {
+        "operationId": "createVoucherLine",
+        "tags": [
+          "voucherLines"
+        ],
+        "summary": "Create a voucher line",
+        "description": "Appends a new voucher line record to voucherLines.json without cross-table lookups.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoucherLineInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Voucher line created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoucherLine"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid voucher line payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Voucher": {
+        "type": "object",
+        "required": [
+          "id",
+          "voucherNumber",
+          "voucherDate"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "readOnly": true,
+            "example": "vch_1"
+          },
+          "voucherNumber": {
+            "type": "string",
+            "minLength": 1,
+            "example": "VCH-001"
+          },
+          "voucherDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-12-31"
+          },
+          "reference": {
+            "type": "string",
+            "example": "INV-101"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VoucherInput": {
+        "type": "object",
+        "required": [
+          "voucherNumber",
+          "voucherDate"
+        ],
+        "properties": {
+          "voucherNumber": {
+            "type": "string",
+            "minLength": 1,
+            "example": "VCH-001"
+          },
+          "voucherDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-12-31"
+          },
+          "reference": {
+            "type": "string",
+            "example": "INV-101"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VoucherLine": {
+        "type": "object",
+        "required": [
+          "id",
+          "voucherId",
+          "accountName",
+          "amount"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "readOnly": true,
+            "example": "vl_1"
+          },
+          "voucherId": {
+            "type": "string",
+            "minLength": 1,
+            "example": "vch_1"
+          },
+          "accountName": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Office Supplies"
+          },
+          "description": {
+            "type": "string",
+            "example": "Printer paper and ink"
+          },
+          "amount": {
+            "type": "number",
+            "example": 1200
+          }
+        },
+        "additionalProperties": false
+      },
+      "VoucherLineInput": {
+        "type": "object",
+        "required": [
+          "voucherId",
+          "accountName",
+          "amount"
+        ],
+        "properties": {
+          "voucherId": {
+            "type": "string",
+            "minLength": 1,
+            "example": "vch_1"
+          },
+          "accountName": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Office Supplies"
+          },
+          "description": {
+            "type": "string",
+            "example": "Printer paper and ink"
+          },
+          "amount": {
+            "type": "number",
+            "example": 1200
+          }
+        },
+        "additionalProperties": false
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Record not found"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "vl_1",
+    "voucherId": "vch_1",
+    "accountName": "Office Supplies",
+    "description": "Printer paper and ink",
+    "amount": 1200
+  },
+  {
+    "id": "vl_2",
+    "voucherId": "vch_1",
+    "accountName": "Courier Charges",
+    "description": "Document dispatch",
+    "amount": 300.5
+  }
+]

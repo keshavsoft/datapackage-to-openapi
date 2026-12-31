@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story 03 — Edit Voucher (PATCH JSON)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Story navigation">
+      <a href="../index.html">← All Stories</a>
+      <a href="../04-urlencoded-delete/index.html">Next: 04 Delete →</a>
+    </nav>
+
+    <header class="story-header">
+      <span class="badge">Story 03 · PATCH /api/v1/vouchers/{id} → 200 JSON</span>
+      <h1>Edit Voucher</h1>
+      <p class="story-note">Copied from <code>bookings/v10/03-urlencoded-edit</code> and tweaked to load via <code>GET /api/v1/vouchers/{id}</code> and submit JSON via <code>PATCH /api/v1/vouchers/{id}</code>.</p>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Checking record ID…</p>
+
+    <section id="picker" class="card" hidden aria-labelledby="picker-heading">
+      <h2 id="picker-heading">Pick a voucher to edit</h2>
+      <div id="picker-list" class="picker-list"></div>
+    </section>
+
+    <section id="editor" class="card" hidden aria-labelledby="edit-heading">
+      <h2 id="edit-heading">Update Voucher</h2>
+      <form id="edit-form" aria-labelledby="edit-heading">
+        <div class="field">
+          <label for="voucherNumber">Voucher number <span aria-hidden="true">*</span></label>
+          <input type="text" id="voucherNumber" name="voucherNumber" minlength="1" required>
+        </div>
+
+        <div class="field">
+          <label for="voucherDate">Voucher date <span aria-hidden="true">*</span></label>
+          <input type="date" id="voucherDate" name="voucherDate" required aria-describedby="date-help">
+          <span id="date-help" class="help">Format: YYYY-MM-DD.</span>
+        </div>
+
+        <div class="field">
+          <label for="reference">Reference (optional)</label>
+          <input type="text" id="reference" name="reference" aria-describedby="ref-help">
+          <span id="ref-help" class="help">Leave blank to omit from the PATCH payload (keeps saved value).</span>
+        </div>
+
+        <button type="submit" class="btn-amber">Save changes (PATCH JSON)</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "datapackage-to-openapi",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and library that converts a Frictionless Data Package (datapackage.json) into a standard OpenAPI 3.0.3 openapi3.json file.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "datapackage-to-openapi": "./bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/v1.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "datapackage",
+    "openapi",
+    "openapi3",
+    "crud",
+    "cli",
+    "npx",
+    "keshavsoft"
+  ],
+  "author": "KeshavSoft",
+  "license": "MIT"
+}
